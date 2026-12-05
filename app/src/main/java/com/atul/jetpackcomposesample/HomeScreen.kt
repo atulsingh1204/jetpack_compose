@@ -20,7 +20,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun HomeScreen(onNavigateToProfile: (String) -> Unit) {
+fun HomeScreen(
+    onNavigateToProfile: (String) -> Unit,
+    onNavigateToSettings: () -> Unit
+) {
     var username by remember { mutableStateOf("") }
 
     Column(
@@ -50,6 +53,16 @@ fun HomeScreen(onNavigateToProfile: (String) -> Unit) {
             }
         ) {
             Text("Go to Profile")
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Button(
+            onClick = {
+                onNavigateToSettings()
+            }
+        ) {
+            Text("Go to Settings")
         }
     }
 }

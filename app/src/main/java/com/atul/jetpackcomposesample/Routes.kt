@@ -10,4 +10,7 @@ sealed class Routes{
 
     @Serializable
     data class Profile(val username: String): Routes()
+
+    @Serializable
+    data object Settings: Routes()
 }
