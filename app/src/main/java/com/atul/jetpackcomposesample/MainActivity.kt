@@ -3,64 +3,60 @@ package com.atul.jetpackcomposesample
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.Scaffold
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import com.atul.jetpackcomposesample.ui.theme.JetPackComposeSampleTheme
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        //enableEdgeToEdge()
         setContent {
-            JetPackComposeSampleTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
 
-                MyScreen()
-            }
+            BirthdayGreetingCard("Happy Birthday", "Atul",
+                modifier = Modifier
+                    .background(Color.Cyan)
+                    .shadow( 10.dp, shape = RoundedCornerShape(10.dp))
+                    .padding(10.dp)
+            )
+
         }
     }
-}
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
+    @Preview(showBackground = true)
+    @Composable
+    fun BirthdayGreetingCard(msg: String = "", from: String ="", modifier: Modifier = Modifier){
 
-@Composable
-fun MyScreen() {
-    Column {
-        Row {
-            Text("This is just for testing")
-            Button(onClick = {}) {
-                Text("Click Me")                    
-            }
+        Column(modifier = modifier
+            )  {
+
+            Text(
+                text = msg,
+                fontSize = 120.sp,
+                color = Color.Black,
+                fontFamily = FontFamily.Cursive
+            )
+
+            Text(
+                text = "From " +from,
+                fontSize = 30.sp,
+                color = Color.Black,
+                fontFamily = FontFamily.Cursive,
+            )
         }
-
-    }
-}
-
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    JetPackComposeSampleTheme {
-        Greeting("Android")
     }
 }
